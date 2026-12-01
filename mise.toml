@@ -1,0 +1,7 @@
+[tools]
+erlang = "latest"
+gleam = "latest"
+
+[tasks.test]
+description = "Run all tests (puzzle examples)"
+run = "gleam test"

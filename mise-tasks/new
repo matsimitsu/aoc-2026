@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+#MISE description="Generate source and test files for a day"
+#USAGE arg "<day>" help="Day number (1-25)"
+set -euo pipefail
+
+n=$((10#${usage_day}))
+dd=$(printf "%02d" "$n")
+src="src/day${dd}.gleam"
+test="test/day${dd}_test.gleam"
+example="input/day${dd}_example.txt"
+
+for f in "$src" "$test" "$example"; do
+  if [[ -e "$f" ]]; then
+    echo "$f already exists, not overwriting" >&2
+    exit 1
+  fi
+done
+
+cat > "$src" <<GLEAM
+import aoc/util
+
+pub fn main() -> Nil {
+  let input = util.read_input(${n})
+  util.report(${n}, part1(input), part2(input))
+}
+
+pub fn part1(input: String) -> Int {
+  let _lines = util.lines(input)
+  todo
+}
+
+pub fn part2(input: String) -> Int {
+  let _lines = util.lines(input)
+  todo
+}
+GLEAM
+
+cat > "$test" <<GLEAM
+import aoc/util
+import day${dd}
+
+fn example() -> String {
+  util.read_example(${n})
+}
+
+pub fn part1_test() {
+  assert day${dd}.part1(example()) == 0
+}
+
+pub fn part2_test() {
+  assert day${dd}.part2(example()) == 0
+}
+GLEAM
+
+mkdir -p input
+touch "$example"
+
+gleam format "$src" "$test"
+echo "Created $src, $test and $example"
+echo "Paste the puzzle example into $example"
+echo "Save your input to input/day${dd}.txt"

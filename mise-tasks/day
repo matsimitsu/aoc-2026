@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Run a day's solution against input/dayNN.txt"
+#USAGE arg "<day>" help="Day number (1-25)"
+set -euo pipefail
+
+dd=$(printf "%02d" "$((10#${usage_day}))")
+exec gleam run -m "day${dd}"

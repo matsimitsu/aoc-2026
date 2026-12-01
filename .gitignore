@@ -1,0 +1,7 @@
+*.beam
+*.ez
+/build
+erl_crash.dump
+
+# Puzzle inputs are personal; AoC asks not to publish them
+/input/
